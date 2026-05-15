@@ -1,0 +1,10 @@
+# Security
+js/config.js
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+.tmp/
+*.log

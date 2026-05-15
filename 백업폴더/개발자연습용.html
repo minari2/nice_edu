@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NICE평가정보 - 회사소개</title>
+  <!-- Pretendard 폰트 추가 (jj_fe_skill 가이드) -->
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* jj_fe_skill 디자인 시스템 변수 적용 */
+    :root {
+      --primary-color: #0052A4;
+      --primary-light: #E6F0FA;
+      --secondary-color: #00A651;
+      --bg-color: #F3F5F7;
+      --card-bg: #FFFFFF;
+      --text-main: #1A1D20;
+      --text-muted: #6B7280;
+      --border-color: #E5E7EB;
+      
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+      --shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+      --border-radius: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* 글꼴, 줄간격, 배경색 변경 */
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-color);
+      line-height: 1.6;
+    }
+
+    /* ===== Header ===== */
+    header.site-header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: var(--shadow-sm); /* jj_fe_skill 헤더 가이드 */
+    }
+
+    /* 글자 크기 유지 */
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-color);
+      letter-spacing: -0.5px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 15px; /* 글자 크기 유지 */
+    }
+
+    nav a:hover { color: var(--primary-color); }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-light), white);
+      padding: 100px 40px;
+      text-align: left;
+    }
+
+    /* 글자 크기 유지 */
+    .hero-title {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    /* 글자 크기 유지 */
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    /* ===== Section common ===== */
+    section.content {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+
+    /* 글자 크기 유지 */
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+
+    /* ===== Business cards ===== */
+    .business-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* jj_fe_skill 카드 스타일 적용 */
+    .business-card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 카드 상단 그라데이션 보더 효과 */
+    .business-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .business-card:hover { 
+      transform: translateY(-5px); 
+      box-shadow: var(--shadow-hover);
+      border-color: transparent;
+    }
+
+    .business-card:hover::before {
+      opacity: 1;
+    }
+
+    /* 글자 크기 유지 */
+    .business-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+
+    /* 글자 크기 유지 */
+    .business-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* 마이데이터(기존 디지털) 카드만 글자가 작게 표시됨 - 폰트 사이즈 유지 요청 반영 */
+    #card-digital h3 { font-size: 12px; }
+    #card-digital p { font-size: 9px; }
+
+    /* ===== CEO message ===== */
+    /* jj_fe_skill 카드 스타일 기반으로 업데이트 */
+    #ceoMessage {
+      background: var(--card-bg);
+      border-left: 6px solid var(--primary-color);
+      padding: 32px 40px;
+      border-radius: 8px;
+      margin-top: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 글자 크기 유지 */
+    #ceoMessage h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* 글자 크기 유지 */
+    #ceoMessage .quote {
+      font-size: 16px;
+      color: var(--text-main);
+      font-style: italic;
+    }
+
+    #ceoMessage .signature {
+      margin-top: 16px;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    /* ===== CTA 버튼 ===== */
+    .cta-wrap {
+      margin-top: 32px;
+    }
+    
+    /* 글자 크기 유지, jj_fe_skill 디자인 색상 반영 */
+    .cta-btn {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 15px; 
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .cta-btn:hover { background: #004080; }
+
+    /* ===== Footer ===== */
+    footer {
+      background: var(--text-main);
+      color: #cfcfd9;
+      text-align: center;
+      padding: 30px;
+      font-size: 14px; /* 글자 크기 유지 */
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">NICE평가정보</div>
+    <nav>
+      <ul>
+        <li><a href="#about">회사소개</a></li>
+        <li><a href="#business">사업영역</a></li>
+        <li><a href="#ceo">CEO 메시지</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="about">
+    <h1 class="hero-title">데이터로 미래를 디자인하는 NICE평가정보</h1>
+    <p class="hero-subtitle">
+      NICE평가정보는 신용정보와 빅데이터 혁신으로 더 나은 금융의 내일을 만들어 갑니다.
+    </p>
+  </section>
+
+  <!-- 사업 영역 -->
+  <section class="content" id="business">
+    <h2 class="section-title">사업 영역</h2>
+    <p class="section-desc">NICE평가정보가 그려가는 핵심 사업을 소개합니다.</p>
+
+    <div class="business-grid">
+      <div class="business-card">
+        <h3>신용평가 (CB)</h3>
+        <p>개인 및 기업의 신용을 정확하고 공정하게 평가하여 금융 인프라를 선도합니다.</p>
+      </div>
+      <div class="business-card">
+        <h3>기업정보 (Corporate Data)</h3>
+        <p>국내 최대의 기업정보 데이터베이스를 바탕으로 비즈니스 의사결정을 지원합니다.</p>
+      </div>
+      <!-- 글자 크기가 작게 설정된 아이디 유지 -->
+      <div class="business-card" id="card-digital">
+        <h3>마이데이터 (MyData)</h3>
+        <p>데이터와 AI를 바탕으로 개인 맞춤형 금융 서비스의 혁신을 가속화합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CEO 메시지 -->
+  <section class="content" id="ceo">
+    <h2 class="section-title">CEO 메시지</h2>
+    <p class="section-desc">NICE평가정보가 지향하는 가치를 전합니다.</p>
+
+    <div id="ceoMessage">
+      <h3>고객과 사회의 행복을 향하여</h3>
+      <p class="quote">
+        "NICE평가정보는 데이터의 가치를 통해 인류의 삶을 풍요롭게 하고,
+        신뢰받는 금융의 동반자가 되겠습니다."
+      </p>
+      <p class="signature">— NICE평가정보 대표이사</p>
+    </div>
+
+    <div class="cta-wrap">
+      <button class="cta-btn"></button>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 NICE평가정보. All rights reserved.
+  </footer>
+
+</body>
+</html>

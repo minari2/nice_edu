@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NICE Insight - 접속 인증</title>
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card glass-card">
+            <div class="auth-header">
+                <div class="logo">NICE Insight</div>
+                <p class="subtitle">비즈니스 인텔리전스 시스템 접속</p>
+            </div>
+
+            <!-- 탭 전환 -->
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="loginTabBtn">로그인</button>
+                <button class="tab-btn" id="signupTabBtn">회원가입</button>
+            </div>
+
+            <!-- 로그인 폼 -->
+            <form id="loginForm" class="auth-form active">
+                <div class="input-group">
+                    <label for="loginEmpId">사번</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user-badge"></i>
+                        <input type="text" id="loginEmpId" placeholder="사번을 입력하세요" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="loginName">이름</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="loginName" placeholder="성명을 입력하세요" required>
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit-btn">로그인 <i class="fas fa-arrow-right"></i></button>
+                <div class="auth-footer">
+                    계정이 없으신가요? <a href="#" onclick="switchToSignup()">회원가입</a>
+                </div>
+            </form>
+
+            <!-- 회원가입 폼 -->
+            <form id="signupForm" class="auth-form">
+                <div class="input-group">
+                    <label for="signupEmpId">사번</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user-badge"></i>
+                        <input type="text" id="signupEmpId" placeholder="새 사번 입력" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="signupName">이름</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="signupName" placeholder="성명 입력" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="signupPhone">연락처</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="signupPhone" placeholder="010-0000-0000" required>
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit-btn signup">계정 생성 <i class="fas fa-user-plus"></i></button>
+                <div class="auth-footer">
+                    이미 계정이 있으신가요? <a href="#" onclick="switchToLogin()">로그인</a>
+                </div>
+            </form>
+
+            <div id="authMessage" class="auth-message"></div>
+        </div>
+    </div>
+
+    <!-- 배경 장식 -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

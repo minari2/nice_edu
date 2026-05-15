@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NICE Insight - 비즈니스 인텔리전스 대시보드</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- 최상단 날씨 티커 -->
+    <div class="global-weather-bar">
+        <div class="ticker-label">LIVE WEATHER</div>
+        <div class="weather-ticker-wrapper">
+            <div class="weather-ticker-content" id="weatherTickerContent">
+                <span>날씨 정보를 불러오는 중입니다...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 사이드바 내비게이션 -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">N</div>
+            <span class="logo-text">NICE Insight</span>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item tab-link active" data-tab="news-section">
+                <i class="fas fa-newspaper"></i>
+                <span>비즈니스 뉴스</span>
+            </button>
+            <button class="nav-item tab-link" data-tab="company-section">
+                <i class="fas fa-building"></i>
+                <span>기업개황 정보</span>
+            </button>
+            <button class="nav-item tab-link" data-tab="market-section">
+                <i class="fas fa-chart-line"></i>
+                <span>시장 동향</span>
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <div class="user-details">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-role">NICE Analyst</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="main-layout">
+        <!-- 상단 헤더 -->
+        <header class="top-header">
+            <div class="header-info">
+                <div class="brand-badge">NICE Information Service</div>
+            </div>
+            <div class="header-actions">
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="통합 검색...">
+                </div>
+                <button class="action-btn" title="알림">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 섹션: 비즈니스 뉴스 -->
+        <section id="news-section" class="tab-content active">
+            <div class="section-header">
+                <div class="header-info">
+                    <h2 class="massive-title">Business News</h2>
+                    <p class="subtitle">실시간 금융 및 산업 트렌드 분석</p>
+                </div>
+                <div class="header-controls">
+                    <div class="view-toggles">
+                        <button class="icon-btn active" id="viewGridBtn"><i class="fas fa-th-large"></i></button>
+                        <button class="icon-btn" id="viewListBtn"><i class="fas fa-list"></i></button>
+                    </div>
+                    <button class="primary-btn outline" id="exportBtn">
+                        <i class="fas fa-download"></i> 엑셀 내보내기
+                    </button>
+                </div>
+            </div>
+
+            <div class="toolbar-glass">
+                <div class="filters-scroll">
+                    <button class="chip cat-chip active" data-cat="all">전체보기</button>
+                    <button class="chip cat-chip" data-cat="실적/재무">실적/재무</button>
+                    <button class="chip cat-chip" data-cat="신용평가/CB">신용평가/CB</button>
+                    <button class="chip cat-chip" data-cat="마이데이터/신사업">마이데이터/신사업</button>
+                    <button class="chip cat-chip" data-cat="글로벌">글로벌</button>
+                </div>
+                <div class="bookmark-filter">
+                    <button class="icon-btn" id="filterBookmarksBtn" title="찜한 뉴스">
+                        <i class="fas fa-star"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="newsGrid" class="news-container grid-view">
+                <!-- 뉴스 카드 렌더링 -->
+            </div>
+
+            <div class="load-more-container">
+                <button id="loadMoreBtn" class="load-more-btn hidden">LOAD MORE TRENDS</button>
+            </div>
+        </section>
+
+        <!-- 섹션: 기업개황 정보 -->
+        <section id="company-section" class="tab-content">
+            <div class="section-header">
+                <div class="header-info">
+                    <h2 class="massive-title">Company Profile</h2>
+                    <p class="subtitle">Open DART 연동 기업 상세 정보 조회</p>
+                </div>
+            </div>
+
+            <div class="company-search-container">
+                <div class="glass-card search-box">
+                    <h3>기업 고유번호 조회</h3>
+                    <p>8자리 고유번호를 입력하여 상세 공시 정보를 확인하세요.</p>
+                    <div class="input-wrapper">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="corpCodeInput" maxlength="8" placeholder="00158325">
+                        <button id="fetchCompanyBtn" class="primary-btn">
+                            <i class="fas fa-search"></i> 조회
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="companyResult" class="company-result-layout">
+                <!-- 결과 렌더링 -->
+                <div class="empty-state">
+                    <i class="fas fa-building-circle-arrow-right"></i>
+                    <p>조회할 기업의 고유번호를 입력해 주세요.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 섹션: 시장 동향 -->
+        <section id="market-section" class="tab-content">
+            <div class="section-header">
+                <div class="header-info">
+                    <h2 class="massive-title">Market Trends</h2>
+                    <p class="subtitle">금융 지수 및 기업 시장 성과 분석</p>
+                </div>
+            </div>
+
+            <div class="market-grid">
+                <!-- 주요 지수 위젯 -->
+                <div class="market-card glass-card">
+                    <h3>주요 시장 지수</h3>
+                    <div class="indices-container">
+                        <div id="tv-indices-widget"></div>
+                    </div>
+                </div>
+
+                <!-- NICE평가정보 주가 차트 -->
+                <div class="market-card chart-card glass-card">
+                    <h3>NICE평가정보 (030190) 실시간 차트</h3>
+                    <div id="stockChartContainer" style="height: 450px;">
+                        <div id="tradingview_030190_container" style="height:100%;width:100%"></div>
+                    </div>
+                </div>
+
+                <!-- Open DART 데이터 통합 (주주 현황) -->
+                <div class="market-card glass-card">
+                    <h3>최근 주요주주 변동 현황 (DART)</h3>
+                    <div id="marketExtraData" class="market-extra-content">
+                        <div class="empty-state">
+                            <i class="fas fa-users-viewfinder"></i>
+                            <p>조회 버튼을 클릭하여 데이터를 가져오세요.</p>
+                            <button id="fetchShareholdersBtn" class="primary-btn mini">주주정보 불러오기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
